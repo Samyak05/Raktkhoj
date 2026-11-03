@@ -1,9 +1,9 @@
 spring:
   datasource:
     # Override on any host with SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
-    url: jdbc:postgresql://localhost:5432/raktkhoj
-    username: samyak
-    password: samyak
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/raktkhoj}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: update
@@ -18,7 +18,7 @@ server:
 raktkhoj:
   seed: true                 # load dummy donors + blood banks when the DB is empty
   dev-mode: true             # true = OTP is returned in the API response (no SMS provider yet)
-  jwt-secret: ${JWT_SECRET:dev-secret-change-me-please-use-32-plus-chars}
+  jwt-secret: ${JWT_SECRET}
   jwt-ttl-hours: 168
   far-threshold-km: 30
   max-requests-per-hour: 5
