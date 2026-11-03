@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    # Override on any host with SPRING_DATASOURCE_URL / _USERNAME / _PASSWORD
+    url: jdbc:postgresql://localhost:5432/raktkhoj
+    username: samyak
+    password: samyak
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+
+server:
+  port: ${PORT:8080}
+
+raktkhoj:
+  seed: true                 # load dummy donors + blood banks when the DB is empty
+  dev-mode: true             # true = OTP is returned in the API response (no SMS provider yet)
+  jwt-secret: ${JWT_SECRET:dev-secret-change-me-please-use-32-plus-chars}
+  jwt-ttl-hours: 168
+  far-threshold-km: 30
+  max-requests-per-hour: 5
+  otp-ttl-seconds: 300
+  otp-max-attempts: 5
