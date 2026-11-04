@@ -18,7 +18,7 @@ server:
 raktkhoj:
   seed: true                 # load dummy donors + blood banks when the DB is empty
   dev-mode: true             # true = OTP is returned in the API response (no SMS provider yet)
-  jwt-secret: ${JWT_SECRET}
+  jwt-secret: ${JWT_SECRET:defaultSecretKeyForTestingPurposesOnlyWhichMustBeLongEnough123456}
   jwt-ttl-hours: 168
   far-threshold-km: 30
   max-requests-per-hour: 5
