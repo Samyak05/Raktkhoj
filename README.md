@@ -87,6 +87,11 @@ Spin up PostgreSQL and the Spring Boot application containers:
 podman-compose up -d --build
 # or: docker compose up -d --build
 ```
+### Create .env file
+```bash
+cp .env.example .env
+```
+
 
 ### 3. Run Automated Tests
 To run the full integration and unit test suite against the embedded H2 database:
